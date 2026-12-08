@@ -1,0 +1,140 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "b12-assisted-pair-assessment-v1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "experiment_id": {
+      "const": "b10-pilot-b021-20261206",
+      "title": "Experiment Id",
+      "type": "string"
+    },
+    "comparison_id": {
+      "pattern": "^B10-P\\d{3}$",
+      "title": "Comparison Id",
+      "type": "string"
+    },
+    "blind_response_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Blind Response Ids",
+      "type": "array"
+    },
+    "left_attempt_id": {
+      "title": "Left Attempt Id",
+      "type": "string"
+    },
+    "right_attempt_id": {
+      "title": "Right Attempt Id",
+      "type": "string"
+    },
+    "left_strategy": {
+      "enum": [
+        "ZERO_SHOT",
+        "FEW_SHOT"
+      ],
+      "title": "Left Strategy",
+      "type": "string"
+    },
+    "right_strategy": {
+      "enum": [
+        "ZERO_SHOT",
+        "FEW_SHOT"
+      ],
+      "title": "Right Strategy",
+      "type": "string"
+    },
+    "review_status": {
+      "const": "single_human_ai_assisted_approved",
+      "title": "Review Status",
+      "type": "string"
+    },
+    "review_mode": {
+      "const": "single_human_ai_assisted_post_collection",
+      "title": "Review Mode",
+      "type": "string"
+    },
+    "provenance": {
+      "const": "ai_assisted_proposal",
+      "title": "Provenance",
+      "type": "string"
+    },
+    "approval_set_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Approval Set Sha256",
+      "type": "string"
+    },
+    "reviewer_ref": {
+      "minLength": 1,
+      "title": "Reviewer Ref",
+      "type": "string"
+    },
+    "reviewed_on": {
+      "format": "date",
+      "title": "Reviewed On",
+      "type": "string"
+    },
+    "issue_equivalence": {
+      "title": "Issue Equivalence",
+      "type": "boolean"
+    },
+    "criterion_equivalence": {
+      "title": "Criterion Equivalence",
+      "type": "boolean"
+    },
+    "question_equivalence": {
+      "title": "Question Equivalence",
+      "type": "boolean"
+    },
+    "risk_equivalence": {
+      "title": "Risk Equivalence",
+      "type": "boolean"
+    },
+    "overall_semantic_equivalence": {
+      "title": "Overall Semantic Equivalence",
+      "type": "boolean"
+    },
+    "observed_differences": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Observed Differences",
+      "type": "array"
+    },
+    "rationale": {
+      "minLength": 1,
+      "title": "Rationale",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "experiment_id",
+    "comparison_id",
+    "blind_response_ids",
+    "left_attempt_id",
+    "right_attempt_id",
+    "left_strategy",
+    "right_strategy",
+    "review_status",
+    "review_mode",
+    "provenance",
+    "approval_set_sha256",
+    "reviewer_ref",
+    "reviewed_on",
+    "issue_equivalence",
+    "criterion_equivalence",
+    "question_equivalence",
+    "risk_equivalence",
+    "overall_semantic_equivalence",
+    "observed_differences",
+    "rationale"
+  ],
+  "title": "AssistedPairAssessment",
+  "type": "object"
+}

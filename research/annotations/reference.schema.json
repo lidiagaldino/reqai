@@ -1,0 +1,570 @@
+{
+  "$defs": {
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "enum": [
+            "title",
+            "story",
+            "context",
+            "confirmed_rule"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "quote": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "pattern": "^B02-(DEV|EVAL)-\\d{3}-(R|I|C|K|Q)\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Id"
+        }
+      },
+      "required": [
+        "source",
+        "quote"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "ExpectedCriterion": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^B02-(DEV|EVAL)-\\d{3}-(R|I|C|K|Q)\\d{2}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "given": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Given",
+          "type": "array"
+        },
+        "when": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "When",
+          "type": "string"
+        },
+        "then": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Then",
+          "type": "array"
+        },
+        "origin": {
+          "enum": [
+            "EXPLICIT",
+            "INFERRED",
+            "SUGGESTED"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "related_issue_ids": {
+          "items": {
+            "pattern": "^B02-(DEV|EVAL)-\\d{3}-(R|I|C|K|Q)\\d{2}$",
+            "type": "string"
+          },
+          "title": "Related Issue Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "given",
+        "when",
+        "then",
+        "origin",
+        "evidence",
+        "assumptions",
+        "related_issue_ids"
+      ],
+      "title": "ExpectedCriterion",
+      "type": "object"
+    },
+    "ExpectedIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^B02-(DEV|EVAL)-\\d{3}-(R|I|C|K|Q)\\d{2}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "AMBIGUITY",
+            "VAGUENESS",
+            "OMISSION",
+            "INCONSISTENCY",
+            "UNTESTABLE",
+            "NON_ATOMIC"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "missing_information": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Missing Information"
+        },
+        "description": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "impact": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Impact",
+          "type": "string"
+        },
+        "suggestion": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Suggestion",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "severity",
+        "evidence",
+        "description",
+        "impact",
+        "suggestion"
+      ],
+      "title": "ExpectedIssue",
+      "type": "object"
+    },
+    "ExpectedQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^B02-(DEV|EVAL)-\\d{3}-(R|I|C|K|Q)\\d{2}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "issue_ids": {
+          "items": {
+            "pattern": "^B02-(DEV|EVAL)-\\d{3}-(R|I|C|K|Q)\\d{2}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Issue Ids",
+          "type": "array"
+        },
+        "question": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "blocking_suggested": {
+          "title": "Blocking Suggested",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "issue_ids",
+        "question",
+        "blocking_suggested"
+      ],
+      "title": "ExpectedQuestion",
+      "type": "object"
+    },
+    "ExpectedRisk": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^B02-(DEV|EVAL)-\\d{3}-(R|I|C|K|Q)\\d{2}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "TECHNICAL",
+            "BUSINESS",
+            "SECURITY",
+            "PRIVACY",
+            "OPERATIONAL",
+            "FINANCIAL"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "impact": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Impact",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "justification": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Justification",
+          "type": "string"
+        },
+        "mitigation": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Mitigation",
+          "type": "string"
+        },
+        "related_issue_ids": {
+          "items": {
+            "pattern": "^B02-(DEV|EVAL)-\\d{3}-(R|I|C|K|Q)\\d{2}$",
+            "type": "string"
+          },
+          "title": "Related Issue Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "description",
+        "impact",
+        "severity",
+        "justification",
+        "mitigation",
+        "related_issue_ids"
+      ],
+      "title": "ExpectedRisk",
+      "type": "object"
+    },
+    "ExpectedRule": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^B02-(DEV|EVAL)-\\d{3}-(R|I|C|K|Q)\\d{2}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "evidence"
+      ],
+      "title": "ExpectedRule",
+      "type": "object"
+    },
+    "HumanReview": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "const": "single_human_ai_assisted",
+          "title": "Mode",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pending_human_review",
+            "approved",
+            "frozen"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reviewer_ref": {
+          "anyOf": [
+            {
+              "pattern": "^reviewer-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewer Ref"
+        },
+        "reviewed_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewed On"
+        },
+        "decision": {
+          "anyOf": [
+            {
+              "const": "approved",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Decision"
+        },
+        "divergence_assessment": {
+          "const": "not_assessed_single_reviewer",
+          "title": "Divergence Assessment",
+          "type": "string"
+        },
+        "divergence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Divergence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "mode",
+        "status",
+        "divergence_assessment",
+        "divergence_refs"
+      ],
+      "title": "HumanReview",
+      "type": "object"
+    },
+    "QualityJudgment": {
+      "additionalProperties": false,
+      "properties": {
+        "dimension": {
+          "enum": [
+            "CLARITY",
+            "COMPLETENESS",
+            "CONSISTENCY",
+            "TESTABILITY",
+            "ATOMICITY"
+          ],
+          "title": "Dimension",
+          "type": "string"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Score"
+        },
+        "justification": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Justification",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "dimension",
+        "score",
+        "justification",
+        "evidence"
+      ],
+      "title": "QualityJudgment",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "sample_id": {
+      "pattern": "^B02-(DEV|EVAL)-\\d{3}$",
+      "title": "Sample Id",
+      "type": "string"
+    },
+    "rubric_version": {
+      "const": "1.0",
+      "title": "Rubric Version",
+      "type": "string"
+    },
+    "revision_provenance": {
+      "enum": [
+        "manual",
+        "ai_assisted_proposal"
+      ],
+      "title": "Revision Provenance",
+      "type": "string"
+    },
+    "expected_rules": {
+      "items": {
+        "$ref": "#/$defs/ExpectedRule"
+      },
+      "title": "Expected Rules",
+      "type": "array"
+    },
+    "expected_issues": {
+      "items": {
+        "$ref": "#/$defs/ExpectedIssue"
+      },
+      "title": "Expected Issues",
+      "type": "array"
+    },
+    "expected_criteria": {
+      "items": {
+        "$ref": "#/$defs/ExpectedCriterion"
+      },
+      "title": "Expected Criteria",
+      "type": "array"
+    },
+    "expected_risks": {
+      "items": {
+        "$ref": "#/$defs/ExpectedRisk"
+      },
+      "title": "Expected Risks",
+      "type": "array"
+    },
+    "expected_questions": {
+      "items": {
+        "$ref": "#/$defs/ExpectedQuestion"
+      },
+      "title": "Expected Questions",
+      "type": "array"
+    },
+    "expected_quality": {
+      "items": {
+        "$ref": "#/$defs/QualityJudgment"
+      },
+      "maxItems": 5,
+      "minItems": 5,
+      "title": "Expected Quality",
+      "type": "array"
+    },
+    "expected_limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Expected Limitations",
+      "type": "array"
+    },
+    "review": {
+      "$ref": "#/$defs/HumanReview"
+    }
+  },
+  "required": [
+    "sample_id",
+    "rubric_version",
+    "revision_provenance",
+    "expected_rules",
+    "expected_issues",
+    "expected_criteria",
+    "expected_risks",
+    "expected_questions",
+    "expected_quality",
+    "expected_limitations",
+    "review"
+  ],
+  "title": "ReferenceAnnotation",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

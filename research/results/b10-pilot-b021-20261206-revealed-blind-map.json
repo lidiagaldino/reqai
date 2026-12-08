@@ -1,0 +1,116 @@
+{
+  "approval_set_sha256": "2dc50b94f66ed1be0ea14b3e2719f1f1d66b0fdbb1a5f46b2177806a282c35a8",
+  "experiment_id": "b10-pilot-b021-20261206",
+  "pairs": [
+    {
+      "comparison_id": "B10-P001",
+      "left_response_id": "B10-R011",
+      "left_strategy": "ZERO_SHOT",
+      "right_response_id": "B10-R005",
+      "right_strategy": "FEW_SHOT",
+      "sample_id": "B02-EVAL-001"
+    },
+    {
+      "comparison_id": "B10-P002",
+      "left_response_id": "B10-R003",
+      "left_strategy": "ZERO_SHOT",
+      "right_response_id": "B10-R004",
+      "right_strategy": "FEW_SHOT",
+      "sample_id": "B02-EVAL-002"
+    },
+    {
+      "comparison_id": "B10-P003",
+      "left_response_id": "B10-R001",
+      "left_strategy": "ZERO_SHOT",
+      "right_response_id": "B10-R009",
+      "right_strategy": "FEW_SHOT",
+      "sample_id": "B02-EVAL-004"
+    },
+    {
+      "comparison_id": "B10-P004",
+      "left_response_id": "B10-R006",
+      "left_strategy": "ZERO_SHOT",
+      "right_response_id": "B10-R010",
+      "right_strategy": "FEW_SHOT",
+      "sample_id": "B02-EVAL-005"
+    },
+    {
+      "comparison_id": "B10-P005",
+      "left_response_id": "B10-R008",
+      "left_strategy": "FEW_SHOT",
+      "right_response_id": "B10-R002",
+      "right_strategy": "ZERO_SHOT",
+      "sample_id": "B02-EVAL-006"
+    }
+  ],
+  "responses": [
+    {
+      "attempt_id": "d0f7eb5e-e4f8-43f6-8b8d-7fcc4f707710",
+      "blind_response_id": "B10-R001",
+      "sample_id": "B02-EVAL-004",
+      "strategy": "ZERO_SHOT"
+    },
+    {
+      "attempt_id": "07aa83b8-0b29-4d18-9f8c-bcc928ad690f",
+      "blind_response_id": "B10-R002",
+      "sample_id": "B02-EVAL-006",
+      "strategy": "ZERO_SHOT"
+    },
+    {
+      "attempt_id": "d0511372-cb3c-4875-b189-7175f8fb2b0d",
+      "blind_response_id": "B10-R003",
+      "sample_id": "B02-EVAL-002",
+      "strategy": "ZERO_SHOT"
+    },
+    {
+      "attempt_id": "56e14bbe-396c-4c64-a787-e070c2c370df",
+      "blind_response_id": "B10-R004",
+      "sample_id": "B02-EVAL-002",
+      "strategy": "FEW_SHOT"
+    },
+    {
+      "attempt_id": "c0fab30d-6838-43a0-85fb-d311a8e5ec8d",
+      "blind_response_id": "B10-R005",
+      "sample_id": "B02-EVAL-001",
+      "strategy": "FEW_SHOT"
+    },
+    {
+      "attempt_id": "e6f0b5bc-af41-497c-9024-60672c505e5f",
+      "blind_response_id": "B10-R006",
+      "sample_id": "B02-EVAL-005",
+      "strategy": "ZERO_SHOT"
+    },
+    {
+      "attempt_id": "39baa417-4d9b-4906-9959-ec0b87deaf01",
+      "blind_response_id": "B10-R007",
+      "sample_id": "B02-EVAL-003",
+      "strategy": "FEW_SHOT"
+    },
+    {
+      "attempt_id": "54b13dc2-d433-4a77-aabc-090a376f1722",
+      "blind_response_id": "B10-R008",
+      "sample_id": "B02-EVAL-006",
+      "strategy": "FEW_SHOT"
+    },
+    {
+      "attempt_id": "1c66d451-bfe7-4649-ade0-bf268b5a61e2",
+      "blind_response_id": "B10-R009",
+      "sample_id": "B02-EVAL-004",
+      "strategy": "FEW_SHOT"
+    },
+    {
+      "attempt_id": "f0419223-37a6-40ed-9f8f-2ae2e361a2e3",
+      "blind_response_id": "B10-R010",
+      "sample_id": "B02-EVAL-005",
+      "strategy": "FEW_SHOT"
+    },
+    {
+      "attempt_id": "5f8abf75-1bcf-468b-b661-f51f96204b05",
+      "blind_response_id": "B10-R011",
+      "sample_id": "B02-EVAL-001",
+      "strategy": "ZERO_SHOT"
+    }
+  ],
+  "schema_version": "b10-revealed-blind-map-v1.0",
+  "source_map_sha256": "284f71d2455ee4b8c8e40f003bdbf0607d89edf5274ccb39a569dd129166fd10"
+}

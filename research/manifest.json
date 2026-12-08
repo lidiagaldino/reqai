@@ -1,0 +1,44 @@
+{
+  "dataset_id": "reqai-b02-ptbr",
+  "version": "0.2.1",
+  "created_on": "2026-12-06",
+  "locale": "pt-BR",
+  "provenance": "synthetic_authored",
+  "status": "frozen",
+  "inference_performed": false,
+  "model_output_used_as_reference": false,
+  "counts": {
+    "dev": 2,
+    "evaluation": 6,
+    "simple": 2,
+    "complex": 2,
+    "problematic": 2
+  },
+  "sha256": {
+    "../docs/EXPERIMENT_PROTOCOL.md": "b76d555efadb48fcab1a338f7db0db6b4c89f2366245c3ce1a4b00100f6eb7d5",
+    "DATASET_REVIEW.md": "c96c17ad44a612bc3c524d371e9270a0c2fc9cfca37c8a28c5a0c5dbe4c64ed3",
+    "annotations/annotation-protocol.md": "ccaf8a30650958cfc57d799112bac10d1769d8353d69086c26349d6071983103",
+    "annotations/quality-rubric-v1.md": "15523281fca9f1668b2899c4e53c159e2879bbd60ee6d3751c2efa6ec9ff9b9e",
+    "annotations/reference.schema.json": "ef04261ab0e221e52029559d59b51bae03b17a62e7c2a72f9665a80c69bf3ab8",
+    "annotations/references.jsonl": "bf4c251a7c8d2f632e62b9a24286c40ebf481c876ceb8876fcd410e1daf00a87",
+    "datasets/dev.jsonl": "5d7af0a813b6ab0edf3d69c37423285f88deedc8208ba326a72cea948ce2f343",
+    "datasets/evaluation.jsonl": "0f4083a12fce4178aef6af25e79380149953bf96809933f93a55c87c10e0928e",
+    "datasets/story.schema.json": "88cce9b52c12f1b352be61231195d97b2ba97f9efd6394e757843823cd2fd059"
+  },
+  "rubric_version": "1.0",
+  "reference_revision_provenance": "ai_assisted_proposal",
+  "gold_content_version": "0.2.0",
+  "review_protocol_version": "2.1",
+  "annotation_protocol_version": "1.1",
+  "review_mode": "single_human_ai_assisted",
+  "reviewer_count": 1,
+  "reviewer_ref": "reviewer-01",
+  "reviewed_on": "2026-12-06",
+  "interrater_agreement_assessed": false,
+  "methodological_limitations": [
+    "single_human_reviewer",
+    "interrater_agreement_not_assessed",
+    "ai_assisted_gold_drafting"
+  ],
+  "reference_content_sha256": "ec7582b4836876f5c3be68d41ed9b097b1090c980eb1c1c25140998bb71e403f"
+}

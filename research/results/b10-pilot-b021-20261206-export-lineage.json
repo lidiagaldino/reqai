@@ -1,0 +1,22 @@
+{
+  "experiment_id": "b10-pilot-b021-20261206",
+  "final_report_status": "approved_single_human_ai_assisted",
+  "final_review_set_sha256": "2dc50b94f66ed1be0ea14b3e2719f1f1d66b0fdbb1a5f46b2177806a282c35a8",
+  "immutable_source_sha256": {
+    "manifest.json": "29124457202aee8fcd6d968058c61cc8ac69fcf86b025e5af549e420cc6d0adb",
+    "executions.jsonl": "151a9430b2b54350334272c7be2cd7cd2124ce04964d0318dc36251158f31ea4"
+  },
+  "previous_operational_export_sha256": {
+    "b10-pilot-b021-20261206.json": "0c19d4a7d9d22732f277179efcb1ebf5635d716aeebd1fad7d378e7b68dbf56d",
+    "b10-pilot-b021-20261206.csv": "28c1fc43c5d14f7dd0b4d8d8466c1e352eac53a5d4996b8f38c1fe701b1fe05b",
+    "b10-pilot-b021-20261206.md": "c68e1e58bbbd9f78a1fbe8ac1ceac51571fe589e982dd9ba7271bb624bbe6d6d"
+  },
+  "final_approved_export_sha256": {
+    "b10-pilot-b021-20261206.json": "e8518d8ded32be4c00865ae2263ac7f59e8be2103f473b7a1106019b722910de",
+    "b10-pilot-b021-20261206.csv": "a0925e88d8c1c01031f118027ab72e5cd56fd0be4375ef89e6bfa191f9875265",
+    "b10-pilot-b021-20261206.md": "891003497d56c9d9fb0e56dcc9422580d36e3032f0b71f998282cbef59483586",
+    "b10-pilot-b021-20261206-semantic-pairs.csv": "14b5248c9878c98efa795d43a2bd77e5435cd0595bdee08493499cbbe68cb7e9",
+    "b10-pilot-b021-20261206-revealed-blind-map.json": "153bd9c7a2379f13583cfc4b139acfd959232aa26baf6a6b8b98f40b472e0e5f"
+  },
+  "lineage_note": "The canonical JSON/CSV/Markdown exports were regenerated after explicit approval to include the approved semantic results and the preserved operational metrics. The previous derived export files were replaced at those canonical paths; their prior SHA-256 values are recorded above. The frozen manifest and append-only execution log retain their original hashes."
+}

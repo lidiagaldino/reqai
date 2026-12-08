@@ -1,0 +1,697 @@
+{
+  "$defs": {
+    "AdditionalFindingReview": {
+      "additionalProperties": false,
+      "properties": {
+        "generated_id": {
+          "minLength": 1,
+          "title": "Generated Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "semantically_valid_additional",
+            "unsupported_or_invalid",
+            "duplicate"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Quotes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "generated_id",
+        "status",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "title": "AdditionalFindingReview",
+      "type": "object"
+    },
+    "CriterionSupportDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "generated_id": {
+          "minLength": 1,
+          "title": "Generated Id",
+          "type": "string"
+        },
+        "supported_or_labeled_as_hypothesis": {
+          "title": "Supported Or Labeled As Hypothesis",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "generated_id",
+        "supported_or_labeled_as_hypothesis"
+      ],
+      "title": "CriterionSupportDecision",
+      "type": "object"
+    },
+    "FactualClaimProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "claim": {
+          "minLength": 1,
+          "title": "Claim",
+          "type": "string"
+        },
+        "supported": {
+          "title": "Supported",
+          "type": "boolean"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim",
+        "supported",
+        "rationale"
+      ],
+      "title": "FactualClaimProposal",
+      "type": "object"
+    },
+    "FactualClaimReview": {
+      "additionalProperties": false,
+      "properties": {
+        "proposed_value": {
+          "$ref": "#/$defs/FactualClaimProposal"
+        },
+        "decision": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "accept",
+            "revise",
+            "reject"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "human_supported": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Human Supported"
+        },
+        "response_json_path": {
+          "default": "",
+          "title": "Response Json Path",
+          "type": "string"
+        },
+        "evidence_or_reason": {
+          "default": "",
+          "title": "Evidence Or Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposed_value"
+      ],
+      "title": "FactualClaimReview",
+      "type": "object"
+    },
+    "HumanReviewState": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "pending_human_validation",
+            "single_human_ai_assisted_approved"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reviewer_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewer Ref"
+        },
+        "reviewed_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewed On"
+        },
+        "method_approval": {
+          "const": "approved",
+          "title": "Method Approval",
+          "type": "string"
+        },
+        "response_decision": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "approved_as_proposed",
+            "approved_with_exceptions"
+          ],
+          "title": "Response Decision",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "method_approval"
+      ],
+      "title": "HumanReviewState",
+      "type": "object"
+    },
+    "ResponseItemReviews": {
+      "additionalProperties": false,
+      "properties": {
+        "issue_matches": {
+          "items": {
+            "$ref": "#/$defs/ReviewItem_SemanticMatch_"
+          },
+          "title": "Issue Matches",
+          "type": "array"
+        },
+        "criterion_matches": {
+          "items": {
+            "$ref": "#/$defs/ReviewItem_SemanticMatch_"
+          },
+          "title": "Criterion Matches",
+          "type": "array"
+        },
+        "rule_coverage": {
+          "items": {
+            "$ref": "#/$defs/ReviewItem_RuleCoverageDecision_"
+          },
+          "title": "Rule Coverage",
+          "type": "array"
+        },
+        "criterion_support": {
+          "items": {
+            "$ref": "#/$defs/ReviewItem_CriterionSupportDecision_"
+          },
+          "title": "Criterion Support",
+          "type": "array"
+        },
+        "unmatched_generated_issue_ids": {
+          "items": {
+            "$ref": "#/$defs/ReviewItem_str_"
+          },
+          "title": "Unmatched Generated Issue Ids",
+          "type": "array"
+        },
+        "unmatched_expected_issue_ids": {
+          "items": {
+            "$ref": "#/$defs/ReviewItem_str_"
+          },
+          "title": "Unmatched Expected Issue Ids",
+          "type": "array"
+        },
+        "unmatched_generated_criterion_ids": {
+          "items": {
+            "$ref": "#/$defs/ReviewItem_str_"
+          },
+          "title": "Unmatched Generated Criterion Ids",
+          "type": "array"
+        },
+        "unmatched_expected_criterion_ids": {
+          "items": {
+            "$ref": "#/$defs/ReviewItem_str_"
+          },
+          "title": "Unmatched Expected Criterion Ids",
+          "type": "array"
+        },
+        "factual_claims": {
+          "items": {
+            "$ref": "#/$defs/FactualClaimReview"
+          },
+          "title": "Factual Claims",
+          "type": "array"
+        },
+        "additional_finding_reviews": {
+          "items": {
+            "$ref": "#/$defs/ReviewItem_AdditionalFindingReview_"
+          },
+          "title": "Additional Finding Reviews",
+          "type": "array"
+        }
+      },
+      "required": [
+        "issue_matches",
+        "criterion_matches",
+        "rule_coverage",
+        "criterion_support",
+        "unmatched_generated_issue_ids",
+        "unmatched_expected_issue_ids",
+        "unmatched_generated_criterion_ids",
+        "unmatched_expected_criterion_ids",
+        "factual_claims",
+        "additional_finding_reviews"
+      ],
+      "title": "ResponseItemReviews",
+      "type": "object"
+    },
+    "ResponseProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "blind_response_id": {
+          "pattern": "^B10-R\\d{3}$",
+          "title": "Blind Response Id",
+          "type": "string"
+        },
+        "criterion_matches": {
+          "items": {
+            "$ref": "#/$defs/SemanticMatch"
+          },
+          "title": "Criterion Matches",
+          "type": "array"
+        },
+        "criterion_support": {
+          "items": {
+            "$ref": "#/$defs/CriterionSupportDecision"
+          },
+          "title": "Criterion Support",
+          "type": "array"
+        },
+        "factual_claims_reviewed": {
+          "minimum": 0,
+          "title": "Factual Claims Reviewed",
+          "type": "integer"
+        },
+        "issue_matches": {
+          "items": {
+            "$ref": "#/$defs/SemanticMatch"
+          },
+          "title": "Issue Matches",
+          "type": "array"
+        },
+        "review_status": {
+          "const": "pending",
+          "title": "Review Status",
+          "type": "string"
+        },
+        "reviewer_ref": {
+          "title": "Reviewer Ref",
+          "type": "null"
+        },
+        "rule_coverage": {
+          "items": {
+            "$ref": "#/$defs/RuleCoverageDecision"
+          },
+          "title": "Rule Coverage",
+          "type": "array"
+        },
+        "unmatched_expected_criterion_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unmatched Expected Criterion Ids",
+          "type": "array"
+        },
+        "unmatched_expected_issue_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unmatched Expected Issue Ids",
+          "type": "array"
+        },
+        "unmatched_generated_criterion_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unmatched Generated Criterion Ids",
+          "type": "array"
+        },
+        "unmatched_generated_issue_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unmatched Generated Issue Ids",
+          "type": "array"
+        },
+        "unsupported_factual_claims": {
+          "minimum": 0,
+          "title": "Unsupported Factual Claims",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "blind_response_id",
+        "criterion_matches",
+        "criterion_support",
+        "factual_claims_reviewed",
+        "issue_matches",
+        "review_status",
+        "reviewer_ref",
+        "rule_coverage",
+        "unmatched_expected_criterion_ids",
+        "unmatched_expected_issue_ids",
+        "unmatched_generated_criterion_ids",
+        "unmatched_generated_issue_ids",
+        "unsupported_factual_claims"
+      ],
+      "title": "ResponseProposal",
+      "type": "object"
+    },
+    "ReviewItem_AdditionalFindingReview_": {
+      "additionalProperties": false,
+      "properties": {
+        "proposed_value": {
+          "$ref": "#/$defs/AdditionalFindingReview"
+        },
+        "decision": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "accept",
+            "revise",
+            "reject"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "human_value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AdditionalFindingReview"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rationale": {
+          "default": "",
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposed_value"
+      ],
+      "title": "ReviewItem[AdditionalFindingReview]",
+      "type": "object"
+    },
+    "ReviewItem_CriterionSupportDecision_": {
+      "additionalProperties": false,
+      "properties": {
+        "proposed_value": {
+          "$ref": "#/$defs/CriterionSupportDecision"
+        },
+        "decision": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "accept",
+            "revise",
+            "reject"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "human_value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CriterionSupportDecision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rationale": {
+          "default": "",
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposed_value"
+      ],
+      "title": "ReviewItem[CriterionSupportDecision]",
+      "type": "object"
+    },
+    "ReviewItem_RuleCoverageDecision_": {
+      "additionalProperties": false,
+      "properties": {
+        "proposed_value": {
+          "$ref": "#/$defs/RuleCoverageDecision"
+        },
+        "decision": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "accept",
+            "revise",
+            "reject"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "human_value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RuleCoverageDecision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rationale": {
+          "default": "",
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposed_value"
+      ],
+      "title": "ReviewItem[RuleCoverageDecision]",
+      "type": "object"
+    },
+    "ReviewItem_SemanticMatch_": {
+      "additionalProperties": false,
+      "properties": {
+        "proposed_value": {
+          "$ref": "#/$defs/SemanticMatch"
+        },
+        "decision": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "accept",
+            "revise",
+            "reject"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "human_value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SemanticMatch"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rationale": {
+          "default": "",
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposed_value"
+      ],
+      "title": "ReviewItem[SemanticMatch]",
+      "type": "object"
+    },
+    "ReviewItem_str_": {
+      "additionalProperties": false,
+      "properties": {
+        "proposed_value": {
+          "title": "Proposed Value",
+          "type": "string"
+        },
+        "decision": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "accept",
+            "revise",
+            "reject"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "human_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Human Value"
+        },
+        "rationale": {
+          "default": "",
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposed_value"
+      ],
+      "title": "ReviewItem[str]",
+      "type": "object"
+    },
+    "RuleCoverageDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_rule_id": {
+          "minLength": 1,
+          "title": "Expected Rule Id",
+          "type": "string"
+        },
+        "covered_by_generated_criteria": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Covered By Generated Criteria",
+          "type": "array"
+        }
+      },
+      "required": [
+        "expected_rule_id",
+        "covered_by_generated_criteria"
+      ],
+      "title": "RuleCoverageDecision",
+      "type": "object"
+    },
+    "SemanticMatch": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_id": {
+          "minLength": 1,
+          "title": "Expected Id",
+          "type": "string"
+        },
+        "generated_id": {
+          "minLength": 1,
+          "title": "Generated Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expected_id",
+        "generated_id"
+      ],
+      "title": "SemanticMatch",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "form_version": {
+      "const": "b12-assisted-review-proposal-v0.1",
+      "title": "Form Version",
+      "type": "string"
+    },
+    "blind_response_id": {
+      "pattern": "^B10-R\\d{3}$",
+      "title": "Blind Response Id",
+      "type": "string"
+    },
+    "provenance": {
+      "const": "ai_assisted_proposal",
+      "title": "Provenance",
+      "type": "string"
+    },
+    "review_mode": {
+      "const": "single_human_ai_assisted_post_collection",
+      "title": "Review Mode",
+      "type": "string"
+    },
+    "method_approval_record": {
+      "const": "method-approval-record.json",
+      "title": "Method Approval Record",
+      "type": "string"
+    },
+    "human_review": {
+      "$ref": "#/$defs/HumanReviewState"
+    },
+    "proposal": {
+      "$ref": "#/$defs/ResponseProposal"
+    },
+    "claim_proposals": {
+      "items": {
+        "$ref": "#/$defs/FactualClaimProposal"
+      },
+      "title": "Claim Proposals",
+      "type": "array"
+    },
+    "additional_finding_proposals": {
+      "items": {
+        "$ref": "#/$defs/AdditionalFindingReview"
+      },
+      "title": "Additional Finding Proposals",
+      "type": "array"
+    },
+    "item_reviews": {
+      "$ref": "#/$defs/ResponseItemReviews"
+    }
+  },
+  "required": [
+    "form_version",
+    "blind_response_id",
+    "provenance",
+    "review_mode",
+    "method_approval_record",
+    "human_review",
+    "proposal",
+    "claim_proposals",
+    "additional_finding_proposals",
+    "item_reviews"
+  ],
+  "title": "AssistedResponseForm",
+  "type": "object"
+}

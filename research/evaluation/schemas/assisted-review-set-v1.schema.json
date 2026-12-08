@@ -1,0 +1,152 @@
+{
+  "$defs": {
+    "TechnicalDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "item_ref": {
+          "minLength": 1,
+          "title": "Item Ref",
+          "type": "string"
+        },
+        "parent_id": {
+          "minLength": 1,
+          "title": "Parent Id",
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "response",
+            "pair"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "decision_kind": {
+          "enum": [
+            "issue_matches",
+            "criterion_matches",
+            "rule_coverage",
+            "criterion_support",
+            "unmatched_generated_issue_ids",
+            "unmatched_expected_issue_ids",
+            "unmatched_generated_criterion_ids",
+            "unmatched_expected_criterion_ids",
+            "factual_claims",
+            "additional_finding_reviews",
+            "issue_equivalence",
+            "criterion_equivalence",
+            "question_equivalence",
+            "risk_equivalence",
+            "overall_semantic_equivalence",
+            "observed_differences"
+          ],
+          "title": "Decision Kind",
+          "type": "string"
+        },
+        "provenance": {
+          "const": "ai_assisted_proposal",
+          "title": "Provenance",
+          "type": "string"
+        },
+        "original_value": {
+          "title": "Original Value"
+        },
+        "recommended_value": {
+          "title": "Recommended Value"
+        },
+        "recommendation": {
+          "enum": [
+            "retain",
+            "revise",
+            "reject",
+            "human_attention"
+          ],
+          "title": "Recommendation",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "source_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "item_ref",
+        "parent_id",
+        "scope",
+        "decision_kind",
+        "provenance",
+        "original_value",
+        "recommended_value",
+        "recommendation",
+        "rationale",
+        "source_refs"
+      ],
+      "title": "TechnicalDecision",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "b12-assisted-review-set-v1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "experiment_id": {
+      "const": "b10-pilot-b021-20261206",
+      "title": "Experiment Id",
+      "type": "string"
+    },
+    "method_version": {
+      "const": "b12-assisted-semantic-review-v0.1",
+      "title": "Method Version",
+      "type": "string"
+    },
+    "review_visibility": {
+      "const": "blind",
+      "title": "Review Visibility",
+      "type": "string"
+    },
+    "provenance": {
+      "const": "ai_assisted_proposal",
+      "title": "Provenance",
+      "type": "string"
+    },
+    "source_sha256": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Source Sha256",
+      "type": "object"
+    },
+    "decisions": {
+      "items": {
+        "$ref": "#/$defs/TechnicalDecision"
+      },
+      "maxItems": 307,
+      "minItems": 307,
+      "title": "Decisions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "experiment_id",
+    "method_version",
+    "review_visibility",
+    "provenance",
+    "source_sha256",
+    "decisions"
+  ],
+  "title": "TechnicalReviewSet",
+  "type": "object"
+}

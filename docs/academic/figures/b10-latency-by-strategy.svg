@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 800 420">
+<title id="title">Latência agregada por estratégia no piloto B10</title>
+<desc id="desc">Barras horizontais com média e mediana da latência por estratégia, agregadas sobre seis tentativas cada. A média inclui as tentativas concluídas e a falha. Não há identificação por história ou resposta.</desc>
+<rect width="800" height="420" fill="#ffffff"/>
+<text x="40" y="35" font-family="sans-serif" font-size="20" font-weight="700" fill="#111827">B10: latência agregada por estratégia</text>
+<line x1="180" y1="320.0" x2="680" y2="320.0" stroke="#e5e7eb"/>
+<text x="170" y="324.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#4b5563">0s</text>
+<line x1="180" y1="258.8" x2="680" y2="258.8" stroke="#e5e7eb"/>
+<text x="170" y="262.8" text-anchor="end" font-family="sans-serif" font-size="11" fill="#4b5563">3s</text>
+<line x1="180" y1="197.5" x2="680" y2="197.5" stroke="#e5e7eb"/>
+<text x="170" y="201.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#4b5563">6s</text>
+<line x1="180" y1="136.2" x2="680" y2="136.2" stroke="#e5e7eb"/>
+<text x="170" y="140.2" text-anchor="end" font-family="sans-serif" font-size="11" fill="#4b5563">9s</text>
+<line x1="180" y1="75.0" x2="680" y2="75.0" stroke="#e5e7eb"/>
+<text x="170" y="79.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#4b5563">12s</text>
+<text x="168" y="148" text-anchor="end" font-family="sans-serif" font-size="12" fill="#111827">ZERO_SHOT</text>
+<rect x="180" y="130" width="402.7" height="26" rx="4" fill="#2563eb"/>
+<line x1="388.0" y1="126" x2="388.0" y2="160" stroke="#111827" stroke-width="3"/>
+<text x="590.7" y="148" font-family="sans-serif" font-size="11" fill="#ffffff">9.67s</text>
+<text x="168" y="263" text-anchor="end" font-family="sans-serif" font-size="12" fill="#111827">FEW_SHOT</text>
+<rect x="180" y="245" width="182.7" height="26" rx="4" fill="#7c3aed"/>
+<line x1="360.0" y1="241" x2="360.0" y2="275" stroke="#111827" stroke-width="3"/>
+<text x="370.7" y="263" font-family="sans-serif" font-size="11" fill="#ffffff">4.38s</text>
+<line x1="180" y1="320" x2="680" y2="320" stroke="#374151"/>
+<rect x="180" y="355" width="14" height="14" fill="#4b5563"/><text x="201" y="367" font-family="sans-serif" font-size="12" fill="#374151">Média (barra); mediana (traço)</text>
+<text x="40" y="402" font-family="sans-serif" font-size="11" fill="#6b7280">n=6 por estratégia. Média inclui a falha. Valores agregados; sem ligação a histórias.</text>
+</svg>

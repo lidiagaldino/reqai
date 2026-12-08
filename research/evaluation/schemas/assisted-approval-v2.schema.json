@@ -1,0 +1,131 @@
+{
+  "$defs": {
+    "ApprovalException": {
+      "additionalProperties": false,
+      "description": "Human override of one proposed value, or a full factual-claim inventory.",
+      "properties": {
+        "item_ref": {
+          "minLength": 1,
+          "title": "Item Ref",
+          "type": "string"
+        },
+        "final_value": {
+          "title": "Final Value"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "item_ref",
+        "final_value",
+        "rationale"
+      ],
+      "title": "ApprovalException",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "b12-assisted-approval-v2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "experiment_id": {
+      "const": "b10-pilot-b021-20261206",
+      "title": "Experiment Id",
+      "type": "string"
+    },
+    "method_version": {
+      "const": "b12-assisted-semantic-review-v0.1",
+      "title": "Method Version",
+      "type": "string"
+    },
+    "review_set_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Review Set Sha256",
+      "type": "string"
+    },
+    "approval_scope": {
+      "const": "complete_review_set_with_itemized_exceptions",
+      "title": "Approval Scope",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "pending_human_approval",
+        "approved"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "decision": {
+      "enum": [
+        "pending",
+        "approve_all",
+        "approve_with_exceptions"
+      ],
+      "title": "Decision",
+      "type": "string"
+    },
+    "approval_source": {
+      "anyOf": [
+        {
+          "const": "explicit_user_confirmation",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Approval Source"
+    },
+    "approved_by_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Approved By Ref"
+    },
+    "approved_on": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Approved On"
+    },
+    "exceptions": {
+      "items": {
+        "$ref": "#/$defs/ApprovalException"
+      },
+      "title": "Exceptions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "experiment_id",
+    "method_version",
+    "review_set_sha256",
+    "approval_scope",
+    "status",
+    "decision"
+  ],
+  "title": "ConsolidatedApprovalV2",
+  "type": "object"
+}

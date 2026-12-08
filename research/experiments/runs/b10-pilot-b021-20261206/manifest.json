@@ -1,0 +1,55 @@
+{
+  "experiment_id": "b10-pilot-b021-20261206",
+  "created_at": "2026-12-06T23:26:02.906165Z",
+  "runner_version": "b08.2",
+  "dataset_id": "reqai-b02-ptbr",
+  "dataset_version": "0.2.1",
+  "dataset_status": "frozen",
+  "dataset_sha256": {
+    "../docs/EXPERIMENT_PROTOCOL.md": "b76d555efadb48fcab1a338f7db0db6b4c89f2366245c3ce1a4b00100f6eb7d5",
+    "DATASET_REVIEW.md": "c96c17ad44a612bc3c524d371e9270a0c2fc9cfca37c8a28c5a0c5dbe4c64ed3",
+    "annotations/annotation-protocol.md": "ccaf8a30650958cfc57d799112bac10d1769d8353d69086c26349d6071983103",
+    "annotations/quality-rubric-v1.md": "15523281fca9f1668b2899c4e53c159e2879bbd60ee6d3751c2efa6ec9ff9b9e",
+    "annotations/reference.schema.json": "ef04261ab0e221e52029559d59b51bae03b17a62e7c2a72f9665a80c69bf3ab8",
+    "annotations/references.jsonl": "bf4c251a7c8d2f632e62b9a24286c40ebf481c876ceb8876fcd410e1daf00a87",
+    "datasets/dev.jsonl": "5d7af0a813b6ab0edf3d69c37423285f88deedc8208ba326a72cea948ce2f343",
+    "datasets/evaluation.jsonl": "0f4083a12fce4178aef6af25e79380149953bf96809933f93a55c87c10e0928e",
+    "datasets/story.schema.json": "88cce9b52c12f1b352be61231195d97b2ba97f9efd6394e757843823cd2fd059"
+  },
+  "evaluation_sample_ids": [
+    "B02-EVAL-001",
+    "B02-EVAL-002",
+    "B02-EVAL-003",
+    "B02-EVAL-004",
+    "B02-EVAL-005",
+    "B02-EVAL-006"
+  ],
+  "dev_sample_ids": [
+    "B02-DEV-001",
+    "B02-DEV-002"
+  ],
+  "provider": "gemini",
+  "model_requested": "gemini-3.5-flash-lite",
+  "generation_config": {
+    "max_output_tokens": 2000,
+    "timeout_seconds": 60.0
+  },
+  "min_request_interval_seconds": 60.0,
+  "schema_version": "v1",
+  "schema_sha256": "baaa7b2644f29a8b2db2be3157f518488ddee811d3c47f279554096753c0ba01",
+  "prompts": [
+    {
+      "strategy": "ZERO_SHOT",
+      "version": "v2-zero-shot",
+      "sha256": "85340a21b8bbc79b4cf7637265317a6c30327e1cb13faaeb4fa951121b86f189"
+    },
+    {
+      "strategy": "FEW_SHOT",
+      "version": "v2-b02-dev-few-shot-v1",
+      "sha256": "c1341f67cd0d1770e617beb1fff35c99fe10e4660e52d043d530c4675bac0a13"
+    }
+  ],
+  "python_version": "3.13.13",
+  "planned_calls": 12,
+  "is_fake": false
+}

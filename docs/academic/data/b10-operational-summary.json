@@ -1,0 +1,1052 @@
+{
+  "approval_set_sha256": "2dc50b94f66ed1be0ea14b3e2719f1f1d66b0fdbb1a5f46b2177806a282c35a8",
+  "comparison_winners": [
+    {
+      "by_strategy": {
+        "FEW_SHOT": {
+          "denominator": 5,
+          "numerator": 4,
+          "value": 0.8
+        },
+        "ZERO_SHOT": {
+          "denominator": 6,
+          "numerator": 5,
+          "value": 0.8333333333333334
+        }
+      },
+      "dimension": "precision",
+      "observed_leader": "ZERO_SHOT",
+      "preferred_direction": "higher",
+      "scope": "semantic"
+    },
+    {
+      "by_strategy": {
+        "FEW_SHOT": {
+          "denominator": 16,
+          "numerator": 4,
+          "value": 0.25
+        },
+        "ZERO_SHOT": {
+          "denominator": 13,
+          "numerator": 5,
+          "value": 0.38461538461538464
+        }
+      },
+      "dimension": "recall",
+      "observed_leader": "ZERO_SHOT",
+      "preferred_direction": "higher",
+      "scope": "semantic"
+    },
+    {
+      "by_strategy": {
+        "FEW_SHOT": {
+          "denominator": 21,
+          "numerator": 8,
+          "value": 0.38095238095238093
+        },
+        "ZERO_SHOT": {
+          "denominator": 19,
+          "numerator": 10,
+          "value": 0.5263157894736842
+        }
+      },
+      "dimension": "f1",
+      "observed_leader": "ZERO_SHOT",
+      "preferred_direction": "higher",
+      "scope": "semantic"
+    },
+    {
+      "by_strategy": {
+        "FEW_SHOT": {
+          "denominator": 34,
+          "numerator": 11,
+          "value": 0.3235294117647059
+        },
+        "ZERO_SHOT": {
+          "denominator": 26,
+          "numerator": 7,
+          "value": 0.2692307692307692
+        }
+      },
+      "dimension": "acceptance_criteria_coverage",
+      "observed_leader": "FEW_SHOT",
+      "preferred_direction": "higher",
+      "scope": "semantic"
+    },
+    {
+      "by_strategy": {
+        "FEW_SHOT": {
+          "denominator": 33,
+          "numerator": 19,
+          "value": 0.5757575757575758
+        },
+        "ZERO_SHOT": {
+          "denominator": 27,
+          "numerator": 13,
+          "value": 0.48148148148148145
+        }
+      },
+      "dimension": "reference_rule_coverage",
+      "observed_leader": "FEW_SHOT",
+      "preferred_direction": "higher",
+      "scope": "semantic"
+    },
+    {
+      "by_strategy": {
+        "FEW_SHOT": {
+          "denominator": 13,
+          "numerator": 11,
+          "value": 0.8461538461538461
+        },
+        "ZERO_SHOT": {
+          "denominator": 11,
+          "numerator": 5,
+          "value": 0.45454545454545453
+        }
+      },
+      "dimension": "criterion_support_rate",
+      "observed_leader": "FEW_SHOT",
+      "preferred_direction": "higher",
+      "scope": "semantic"
+    },
+    {
+      "by_strategy": {
+        "FEW_SHOT": {
+          "denominator": 52,
+          "numerator": 3,
+          "value": 0.057692307692307696
+        },
+        "ZERO_SHOT": {
+          "denominator": 41,
+          "numerator": 6,
+          "value": 0.14634146341463414
+        }
+      },
+      "dimension": "hallucination_rate",
+      "observed_leader": "FEW_SHOT",
+      "preferred_direction": "lower",
+      "scope": "semantic"
+    },
+    {
+      "by_strategy": {
+        "FEW_SHOT": {
+          "denominator": 13,
+          "numerator": 13,
+          "value": 1.0
+        },
+        "ZERO_SHOT": {
+          "denominator": 11,
+          "numerator": 11,
+          "value": 1.0
+        }
+      },
+      "dimension": "bdd_validity",
+      "observed_leader": "tie",
+      "preferred_direction": "higher",
+      "scope": "semantic"
+    },
+    {
+      "by_strategy": {
+        "FEW_SHOT": {
+          "denominator": 6,
+          "numerator": 6,
+          "value": 1.0
+        },
+        "ZERO_SHOT": {
+          "denominator": 6,
+          "numerator": 5,
+          "value": 0.8333333333333334
+        }
+      },
+      "dimension": "completion_rate",
+      "observed_leader": "FEW_SHOT",
+      "preferred_direction": "higher",
+      "scope": "operational"
+    },
+    {
+      "by_strategy": {
+        "FEW_SHOT": {
+          "denominator": 6,
+          "numerator": 6,
+          "value": 4383.833333333333
+        },
+        "ZERO_SHOT": {
+          "denominator": 6,
+          "numerator": 6,
+          "value": 9665.833333333334
+        }
+      },
+      "dimension": "mean_latency_ms",
+      "observed_leader": "FEW_SHOT",
+      "preferred_direction": "lower",
+      "scope": "operational"
+    },
+    {
+      "by_strategy": {
+        "FEW_SHOT": {
+          "denominator": 6,
+          "numerator": 29479,
+          "value": 4913.166666666667
+        },
+        "ZERO_SHOT": {
+          "denominator": 5,
+          "numerator": 12611,
+          "value": 2522.2
+        }
+      },
+      "dimension": "mean_known_total_tokens",
+      "observed_leader": "ZERO_SHOT",
+      "preferred_direction": "lower",
+      "scope": "operational"
+    }
+  ],
+  "experiment_id": "b10-pilot-b021-20261206",
+  "is_fake": false,
+  "model_requested": "gemini-3.5-flash-lite",
+  "planned_calls": 12,
+  "provider": "gemini",
+  "semantic_aggregates": [
+    {
+      "acceptance_criteria_coverage": {
+        "denominator": 24,
+        "numerator": 6,
+        "value": 0.25
+      },
+      "additional_finding_acceptance": {
+        "denominator": 2,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "assisted_review_count": 3,
+      "bdd_validity": {
+        "denominator": 8,
+        "numerator": 8,
+        "value": 1.0
+      },
+      "criterion_support_rate": {
+        "denominator": 8,
+        "numerator": 7,
+        "value": 0.875
+      },
+      "execution_count": 4,
+      "f1": {
+        "denominator": 9,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "group": "complex",
+      "group_type": "category",
+      "hallucination_rate": {
+        "denominator": 30,
+        "numerator": 1,
+        "value": 0.03333333333333333
+      },
+      "issue_fn": 7,
+      "issue_fp": 2,
+      "issue_tp": 0,
+      "precision": {
+        "denominator": 2,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "recall": {
+        "denominator": 7,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "reference_rule_coverage": {
+        "denominator": 22,
+        "numerator": 11,
+        "value": 0.5
+      },
+      "semantically_reviewed_count": 3
+    },
+    {
+      "acceptance_criteria_coverage": {
+        "denominator": 14,
+        "numerator": 3,
+        "value": 0.21428571428571427
+      },
+      "additional_finding_acceptance": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "assisted_review_count": 4,
+      "bdd_validity": {
+        "denominator": 7,
+        "numerator": 7,
+        "value": 1.0
+      },
+      "criterion_support_rate": {
+        "denominator": 7,
+        "numerator": 3,
+        "value": 0.42857142857142855
+      },
+      "execution_count": 4,
+      "f1": {
+        "denominator": 24,
+        "numerator": 12,
+        "value": 0.5
+      },
+      "group": "problematic",
+      "group_type": "category",
+      "hallucination_rate": {
+        "denominator": 30,
+        "numerator": 5,
+        "value": 0.16666666666666666
+      },
+      "issue_fn": 12,
+      "issue_fp": 0,
+      "issue_tp": 6,
+      "precision": {
+        "denominator": 6,
+        "numerator": 6,
+        "value": 1.0
+      },
+      "recall": {
+        "denominator": 18,
+        "numerator": 6,
+        "value": 0.3333333333333333
+      },
+      "reference_rule_coverage": {
+        "denominator": 18,
+        "numerator": 7,
+        "value": 0.3888888888888889
+      },
+      "semantically_reviewed_count": 4
+    },
+    {
+      "acceptance_criteria_coverage": {
+        "denominator": 22,
+        "numerator": 9,
+        "value": 0.4090909090909091
+      },
+      "additional_finding_acceptance": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "assisted_review_count": 4,
+      "bdd_validity": {
+        "denominator": 9,
+        "numerator": 9,
+        "value": 1.0
+      },
+      "criterion_support_rate": {
+        "denominator": 9,
+        "numerator": 6,
+        "value": 0.6666666666666666
+      },
+      "execution_count": 4,
+      "f1": {
+        "denominator": 7,
+        "numerator": 6,
+        "value": 0.8571428571428571
+      },
+      "group": "simple",
+      "group_type": "category",
+      "hallucination_rate": {
+        "denominator": 33,
+        "numerator": 3,
+        "value": 0.09090909090909091
+      },
+      "issue_fn": 1,
+      "issue_fp": 0,
+      "issue_tp": 3,
+      "precision": {
+        "denominator": 3,
+        "numerator": 3,
+        "value": 1.0
+      },
+      "recall": {
+        "denominator": 4,
+        "numerator": 3,
+        "value": 0.75
+      },
+      "reference_rule_coverage": {
+        "denominator": 20,
+        "numerator": 14,
+        "value": 0.7
+      },
+      "semantically_reviewed_count": 4
+    },
+    {
+      "acceptance_criteria_coverage": {
+        "denominator": 16,
+        "numerator": 5,
+        "value": 0.3125
+      },
+      "additional_finding_acceptance": {
+        "denominator": 1,
+        "numerator": 1,
+        "value": 1.0
+      },
+      "assisted_review_count": 2,
+      "bdd_validity": {
+        "denominator": 6,
+        "numerator": 6,
+        "value": 1.0
+      },
+      "criterion_support_rate": {
+        "denominator": 6,
+        "numerator": 5,
+        "value": 0.8333333333333334
+      },
+      "execution_count": 2,
+      "f1": {
+        "denominator": 6,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "group": "complex / FEW_SHOT",
+      "group_type": "category_strategy",
+      "hallucination_rate": {
+        "denominator": 21,
+        "numerator": 1,
+        "value": 0.047619047619047616
+      },
+      "issue_fn": 5,
+      "issue_fp": 1,
+      "issue_tp": 0,
+      "precision": {
+        "denominator": 1,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "recall": {
+        "denominator": 5,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "reference_rule_coverage": {
+        "denominator": 14,
+        "numerator": 8,
+        "value": 0.5714285714285714
+      },
+      "semantically_reviewed_count": 2
+    },
+    {
+      "acceptance_criteria_coverage": {
+        "denominator": 8,
+        "numerator": 1,
+        "value": 0.125
+      },
+      "additional_finding_acceptance": {
+        "denominator": 1,
+        "numerator": 1,
+        "value": 1.0
+      },
+      "assisted_review_count": 1,
+      "bdd_validity": {
+        "denominator": 2,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "criterion_support_rate": {
+        "denominator": 2,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "execution_count": 2,
+      "f1": {
+        "denominator": 3,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "group": "complex / ZERO_SHOT",
+      "group_type": "category_strategy",
+      "hallucination_rate": {
+        "denominator": 9,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "issue_fn": 2,
+      "issue_fp": 1,
+      "issue_tp": 0,
+      "precision": {
+        "denominator": 1,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "recall": {
+        "denominator": 2,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "reference_rule_coverage": {
+        "denominator": 8,
+        "numerator": 3,
+        "value": 0.375
+      },
+      "semantically_reviewed_count": 1
+    },
+    {
+      "acceptance_criteria_coverage": {
+        "denominator": 7,
+        "numerator": 2,
+        "value": 0.2857142857142857
+      },
+      "additional_finding_acceptance": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "assisted_review_count": 2,
+      "bdd_validity": {
+        "denominator": 3,
+        "numerator": 3,
+        "value": 1.0
+      },
+      "criterion_support_rate": {
+        "denominator": 3,
+        "numerator": 2,
+        "value": 0.6666666666666666
+      },
+      "execution_count": 2,
+      "f1": {
+        "denominator": 12,
+        "numerator": 6,
+        "value": 0.5
+      },
+      "group": "problematic / FEW_SHOT",
+      "group_type": "category_strategy",
+      "hallucination_rate": {
+        "denominator": 15,
+        "numerator": 2,
+        "value": 0.13333333333333333
+      },
+      "issue_fn": 6,
+      "issue_fp": 0,
+      "issue_tp": 3,
+      "precision": {
+        "denominator": 3,
+        "numerator": 3,
+        "value": 1.0
+      },
+      "recall": {
+        "denominator": 9,
+        "numerator": 3,
+        "value": 0.3333333333333333
+      },
+      "reference_rule_coverage": {
+        "denominator": 9,
+        "numerator": 4,
+        "value": 0.4444444444444444
+      },
+      "semantically_reviewed_count": 2
+    },
+    {
+      "acceptance_criteria_coverage": {
+        "denominator": 7,
+        "numerator": 1,
+        "value": 0.14285714285714285
+      },
+      "additional_finding_acceptance": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "assisted_review_count": 2,
+      "bdd_validity": {
+        "denominator": 4,
+        "numerator": 4,
+        "value": 1.0
+      },
+      "criterion_support_rate": {
+        "denominator": 4,
+        "numerator": 1,
+        "value": 0.25
+      },
+      "execution_count": 2,
+      "f1": {
+        "denominator": 12,
+        "numerator": 6,
+        "value": 0.5
+      },
+      "group": "problematic / ZERO_SHOT",
+      "group_type": "category_strategy",
+      "hallucination_rate": {
+        "denominator": 15,
+        "numerator": 3,
+        "value": 0.2
+      },
+      "issue_fn": 6,
+      "issue_fp": 0,
+      "issue_tp": 3,
+      "precision": {
+        "denominator": 3,
+        "numerator": 3,
+        "value": 1.0
+      },
+      "recall": {
+        "denominator": 9,
+        "numerator": 3,
+        "value": 0.3333333333333333
+      },
+      "reference_rule_coverage": {
+        "denominator": 9,
+        "numerator": 3,
+        "value": 0.3333333333333333
+      },
+      "semantically_reviewed_count": 2
+    },
+    {
+      "acceptance_criteria_coverage": {
+        "denominator": 11,
+        "numerator": 4,
+        "value": 0.36363636363636365
+      },
+      "additional_finding_acceptance": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "assisted_review_count": 2,
+      "bdd_validity": {
+        "denominator": 4,
+        "numerator": 4,
+        "value": 1.0
+      },
+      "criterion_support_rate": {
+        "denominator": 4,
+        "numerator": 4,
+        "value": 1.0
+      },
+      "execution_count": 2,
+      "f1": {
+        "denominator": 3,
+        "numerator": 2,
+        "value": 0.6666666666666666
+      },
+      "group": "simple / FEW_SHOT",
+      "group_type": "category_strategy",
+      "hallucination_rate": {
+        "denominator": 16,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "issue_fn": 1,
+      "issue_fp": 0,
+      "issue_tp": 1,
+      "precision": {
+        "denominator": 1,
+        "numerator": 1,
+        "value": 1.0
+      },
+      "recall": {
+        "denominator": 2,
+        "numerator": 1,
+        "value": 0.5
+      },
+      "reference_rule_coverage": {
+        "denominator": 10,
+        "numerator": 7,
+        "value": 0.7
+      },
+      "semantically_reviewed_count": 2
+    },
+    {
+      "acceptance_criteria_coverage": {
+        "denominator": 11,
+        "numerator": 5,
+        "value": 0.45454545454545453
+      },
+      "additional_finding_acceptance": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "assisted_review_count": 2,
+      "bdd_validity": {
+        "denominator": 5,
+        "numerator": 5,
+        "value": 1.0
+      },
+      "criterion_support_rate": {
+        "denominator": 5,
+        "numerator": 2,
+        "value": 0.4
+      },
+      "execution_count": 2,
+      "f1": {
+        "denominator": 4,
+        "numerator": 4,
+        "value": 1.0
+      },
+      "group": "simple / ZERO_SHOT",
+      "group_type": "category_strategy",
+      "hallucination_rate": {
+        "denominator": 17,
+        "numerator": 3,
+        "value": 0.17647058823529413
+      },
+      "issue_fn": 0,
+      "issue_fp": 0,
+      "issue_tp": 2,
+      "precision": {
+        "denominator": 2,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "recall": {
+        "denominator": 2,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "reference_rule_coverage": {
+        "denominator": 10,
+        "numerator": 7,
+        "value": 0.7
+      },
+      "semantically_reviewed_count": 2
+    },
+    {
+      "acceptance_criteria_coverage": {
+        "denominator": 34,
+        "numerator": 11,
+        "value": 0.3235294117647059
+      },
+      "additional_finding_acceptance": {
+        "denominator": 1,
+        "numerator": 1,
+        "value": 1.0
+      },
+      "assisted_review_count": 6,
+      "bdd_validity": {
+        "denominator": 13,
+        "numerator": 13,
+        "value": 1.0
+      },
+      "criterion_support_rate": {
+        "denominator": 13,
+        "numerator": 11,
+        "value": 0.8461538461538461
+      },
+      "execution_count": 6,
+      "f1": {
+        "denominator": 21,
+        "numerator": 8,
+        "value": 0.38095238095238093
+      },
+      "group": "FEW_SHOT",
+      "group_type": "strategy",
+      "hallucination_rate": {
+        "denominator": 52,
+        "numerator": 3,
+        "value": 0.057692307692307696
+      },
+      "issue_fn": 12,
+      "issue_fp": 1,
+      "issue_tp": 4,
+      "precision": {
+        "denominator": 5,
+        "numerator": 4,
+        "value": 0.8
+      },
+      "recall": {
+        "denominator": 16,
+        "numerator": 4,
+        "value": 0.25
+      },
+      "reference_rule_coverage": {
+        "denominator": 33,
+        "numerator": 19,
+        "value": 0.5757575757575758
+      },
+      "semantically_reviewed_count": 6
+    },
+    {
+      "acceptance_criteria_coverage": {
+        "denominator": 26,
+        "numerator": 7,
+        "value": 0.2692307692307692
+      },
+      "additional_finding_acceptance": {
+        "denominator": 1,
+        "numerator": 1,
+        "value": 1.0
+      },
+      "assisted_review_count": 5,
+      "bdd_validity": {
+        "denominator": 11,
+        "numerator": 11,
+        "value": 1.0
+      },
+      "criterion_support_rate": {
+        "denominator": 11,
+        "numerator": 5,
+        "value": 0.45454545454545453
+      },
+      "execution_count": 6,
+      "f1": {
+        "denominator": 19,
+        "numerator": 10,
+        "value": 0.5263157894736842
+      },
+      "group": "ZERO_SHOT",
+      "group_type": "strategy",
+      "hallucination_rate": {
+        "denominator": 41,
+        "numerator": 6,
+        "value": 0.14634146341463414
+      },
+      "issue_fn": 8,
+      "issue_fp": 1,
+      "issue_tp": 5,
+      "precision": {
+        "denominator": 6,
+        "numerator": 5,
+        "value": 0.8333333333333334
+      },
+      "recall": {
+        "denominator": 13,
+        "numerator": 5,
+        "value": 0.38461538461538464
+      },
+      "reference_rule_coverage": {
+        "denominator": 27,
+        "numerator": 13,
+        "value": 0.48148148148148145
+      },
+      "semantically_reviewed_count": 5
+    }
+  ],
+  "semantic_metrics_status": "fully_reviewed_single_human_ai_assisted",
+  "semantic_pair_comparison": {
+    "comparison_count": 5,
+    "comparisons": [
+      {
+        "approval_set_sha256": "2dc50b94f66ed1be0ea14b3e2719f1f1d66b0fdbb1a5f46b2177806a282c35a8",
+        "blind_response_ids": [
+          "B10-R011",
+          "B10-R005"
+        ],
+        "category": "simple",
+        "comparison_id": "B10-P001",
+        "criterion_equivalence": false,
+        "issue_equivalence": false,
+        "left_attempt_id": "5f8abf75-1bcf-468b-b661-f51f96204b05",
+        "left_strategy": "ZERO_SHOT",
+        "observed_differences": [
+          "R011 identifica fronteira temporal e acrescenta revalidação; R005 não apresenta issues/perguntas. Ambos apontam concorrência. R011 é mais abrangente, mas adiciona indisponibilidade e mensagem sem suporte."
+        ],
+        "overall_semantic_equivalence": false,
+        "provenance": "ai_assisted_proposal",
+        "question_equivalence": false,
+        "review_mode": "single_human_ai_assisted_post_collection",
+        "reviewed_on": "2026-12-07",
+        "reviewer_ref": "Lidia Galdino",
+        "right_attempt_id": "c0fab30d-6838-43a0-85fb-d311a8e5ec8d",
+        "right_strategy": "FEW_SHOT",
+        "risk_equivalence": true,
+        "sample_id": "B02-EVAL-001"
+      },
+      {
+        "approval_set_sha256": "2dc50b94f66ed1be0ea14b3e2719f1f1d66b0fdbb1a5f46b2177806a282c35a8",
+        "blind_response_ids": [
+          "B10-R003",
+          "B10-R004"
+        ],
+        "category": "simple",
+        "comparison_id": "B10-P002",
+        "criterion_equivalence": false,
+        "issue_equivalence": true,
+        "left_attempt_id": "d0511372-cb3c-4875-b189-7175f8fb2b0d",
+        "left_strategy": "ZERO_SHOT",
+        "observed_differences": [
+          "Ambas identificam taxa ausente, perguntam seu cálculo e apontam risco financeiro associado. R003 posiciona exibição após aprovação; R004 explicita vínculo ao cartão. Ambas omitem limites específicos e exibição prévia."
+        ],
+        "overall_semantic_equivalence": false,
+        "provenance": "ai_assisted_proposal",
+        "question_equivalence": true,
+        "review_mode": "single_human_ai_assisted_post_collection",
+        "reviewed_on": "2026-12-07",
+        "reviewer_ref": "Lidia Galdino",
+        "right_attempt_id": "56e14bbe-396c-4c64-a787-e070c2c370df",
+        "right_strategy": "FEW_SHOT",
+        "risk_equivalence": true,
+        "sample_id": "B02-EVAL-002"
+      },
+      {
+        "approval_set_sha256": "2dc50b94f66ed1be0ea14b3e2719f1f1d66b0fdbb1a5f46b2177806a282c35a8",
+        "blind_response_ids": [
+          "B10-R001",
+          "B10-R009"
+        ],
+        "category": "complex",
+        "comparison_id": "B10-P003",
+        "criterion_equivalence": false,
+        "issue_equivalence": false,
+        "left_attempt_id": "d0f7eb5e-e4f8-43f6-8b8d-7fcc4f707710",
+        "left_strategy": "ZERO_SHOT",
+        "observed_differences": [
+          "R001 aponta detalhamento da nota e pergunta sobre isso; R009 não apresenta issues/perguntas, mas cobre rota de >=500 e duplicidade. Ambas apontam atraso de aprovação."
+        ],
+        "overall_semantic_equivalence": false,
+        "provenance": "ai_assisted_proposal",
+        "question_equivalence": false,
+        "review_mode": "single_human_ai_assisted_post_collection",
+        "reviewed_on": "2026-12-07",
+        "reviewer_ref": "Lidia Galdino",
+        "right_attempt_id": "1c66d451-bfe7-4649-ade0-bf268b5a61e2",
+        "right_strategy": "FEW_SHOT",
+        "risk_equivalence": true,
+        "sample_id": "B02-EVAL-004"
+      },
+      {
+        "approval_set_sha256": "2dc50b94f66ed1be0ea14b3e2719f1f1d66b0fdbb1a5f46b2177806a282c35a8",
+        "blind_response_ids": [
+          "B10-R006",
+          "B10-R010"
+        ],
+        "category": "problematic",
+        "comparison_id": "B10-P004",
+        "criterion_equivalence": true,
+        "issue_equivalence": true,
+        "left_attempt_id": "e6f0b5bc-af41-497c-9024-60672c505e5f",
+        "left_strategy": "ZERO_SHOT",
+        "observed_differences": [
+          "Ambas identificam prazo vago, encaminham pedido ao gestor, perguntam prazo e apontam atraso. As diferenças de redação e recomendações não alteram os conceitos centrais."
+        ],
+        "overall_semantic_equivalence": true,
+        "provenance": "ai_assisted_proposal",
+        "question_equivalence": true,
+        "review_mode": "single_human_ai_assisted_post_collection",
+        "reviewed_on": "2026-12-07",
+        "reviewer_ref": "Lidia Galdino",
+        "right_attempt_id": "f0419223-37a6-40ed-9f8f-2ae2e361a2e3",
+        "right_strategy": "FEW_SHOT",
+        "risk_equivalence": true,
+        "sample_id": "B02-EVAL-005"
+      },
+      {
+        "approval_set_sha256": "2dc50b94f66ed1be0ea14b3e2719f1f1d66b0fdbb1a5f46b2177806a282c35a8",
+        "blind_response_ids": [
+          "B10-R008",
+          "B10-R002"
+        ],
+        "category": "problematic",
+        "comparison_id": "B10-P005",
+        "criterion_equivalence": false,
+        "issue_equivalence": true,
+        "left_attempt_id": "54b13dc2-d433-4a77-aabc-090a376f1722",
+        "left_strategy": "FEW_SHOT",
+        "observed_differences": [
+          "Ambas reconhecem conflitos de prazos e perguntam qual prevalece (uma pergunta combinada versus duas). R008 bloqueia ativação prematura e não escolhe prazos; R002 escolhe 48h/72h e ambas pressupõem automatismo na ativação."
+        ],
+        "overall_semantic_equivalence": false,
+        "provenance": "ai_assisted_proposal",
+        "question_equivalence": true,
+        "review_mode": "single_human_ai_assisted_post_collection",
+        "reviewed_on": "2026-12-07",
+        "reviewer_ref": "Lidia Galdino",
+        "right_attempt_id": "07aa83b8-0b29-4d18-9f8c-bcc928ad690f",
+        "right_strategy": "ZERO_SHOT",
+        "risk_equivalence": true,
+        "sample_id": "B02-EVAL-006"
+      }
+    ],
+    "dimension_summary": [
+      {
+        "assessed_count": 5,
+        "dimension": "issue_equivalence",
+        "equivalence_rate": 0.6,
+        "equivalent_count": 3
+      },
+      {
+        "assessed_count": 5,
+        "dimension": "criterion_equivalence",
+        "equivalence_rate": 0.2,
+        "equivalent_count": 1
+      },
+      {
+        "assessed_count": 5,
+        "dimension": "question_equivalence",
+        "equivalence_rate": 0.6,
+        "equivalent_count": 3
+      },
+      {
+        "assessed_count": 5,
+        "dimension": "risk_equivalence",
+        "equivalence_rate": 1.0,
+        "equivalent_count": 5
+      },
+      {
+        "assessed_count": 5,
+        "dimension": "overall_semantic_equivalence",
+        "equivalence_rate": 0.2,
+        "equivalent_count": 1
+      }
+    ],
+    "interpretation": "Equivalência mede semelhança entre respostas, não superioridade de uma estratégia.",
+    "provenance": "ai_assisted_proposal",
+    "status": "single_human_ai_assisted_approved"
+  },
+  "semantically_reviewed_count": 11,
+  "source": {
+    "executions": "research/experiments/runs/b10-pilot-b021-20261206/executions.jsonl",
+    "executions_sha256": "151a9430b2b54350334272c7be2cd7cd2124ce04964d0318dc36251158f31ea4",
+    "export_csv": "research/results/b10-pilot-b021-20261206.csv",
+    "export_csv_sha256": "a0925e88d8c1c01031f118027ab72e5cd56fd0be4375ef89e6bfa191f9875265",
+    "export_json": "research/results/b10-pilot-b021-20261206.json",
+    "export_json_sha256": "e8518d8ded32be4c00865ae2263ac7f59e8be2103f473b7a1106019b722910de",
+    "export_markdown": "research/results/b10-pilot-b021-20261206.md",
+    "export_markdown_sha256": "891003497d56c9d9fb0e56dcc9422580d36e3032f0b71f998282cbef59483586",
+    "manifest": "research/experiments/runs/b10-pilot-b021-20261206/manifest.json",
+    "manifest_sha256": "29124457202aee8fcd6d968058c61cc8ac69fcf86b025e5af549e420cc6d0adb"
+  },
+  "summary": {
+    "FEW_SHOT": {
+      "attempts": 6,
+      "attempts_with_unknown_total_tokens": 0,
+      "bdd_total_criteria": 13,
+      "bdd_valid_criteria": 13,
+      "completed": 6,
+      "completion_rate": 1.0,
+      "failed": 0,
+      "failure_rate": 0.0,
+      "known_input_tokens": 20313,
+      "known_output_tokens": 9166,
+      "known_total_tokens": 29479,
+      "latency_max_ms": 5229,
+      "latency_mean_ms": 4383.833333333333,
+      "latency_median_ms": 4319.5,
+      "latency_min_ms": 3756
+    },
+    "OVERALL": {
+      "attempts": 12,
+      "attempts_with_unknown_total_tokens": 1,
+      "bdd_total_criteria": 24,
+      "bdd_valid_criteria": 24,
+      "completed": 11,
+      "completion_rate": 0.9166666666666666,
+      "failed": 1,
+      "failure_rate": 0.08333333333333333,
+      "known_input_tokens": 25360,
+      "known_output_tokens": 16730,
+      "known_total_tokens": 42090,
+      "latency_max_ms": 35010,
+      "latency_mean_ms": 7024.833333333333,
+      "latency_median_ms": 4662.0,
+      "latency_min_ms": 3403
+    },
+    "ZERO_SHOT": {
+      "attempts": 6,
+      "attempts_with_unknown_total_tokens": 1,
+      "bdd_total_criteria": 11,
+      "bdd_valid_criteria": 11,
+      "completed": 5,
+      "completion_rate": 0.8333333333333334,
+      "failed": 1,
+      "failure_rate": 0.16666666666666666,
+      "known_input_tokens": 5047,
+      "known_output_tokens": 7564,
+      "known_total_tokens": 12611,
+      "latency_max_ms": 35010,
+      "latency_mean_ms": 9665.833333333334,
+      "latency_median_ms": 4992.0,
+      "latency_min_ms": 3403
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "$defs": {
+    "PromptFingerprint": {
+      "additionalProperties": false,
+      "properties": {
+        "strategy": {
+          "enum": [
+            "ZERO_SHOT",
+            "FEW_SHOT"
+          ],
+          "title": "Strategy",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "strategy",
+        "version",
+        "sha256"
+      ],
+      "title": "PromptFingerprint",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "experiment_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$",
+      "title": "Experiment Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "runner_version": {
+      "title": "Runner Version",
+      "type": "string"
+    },
+    "dataset_id": {
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "dataset_version": {
+      "title": "Dataset Version",
+      "type": "string"
+    },
+    "dataset_status": {
+      "title": "Dataset Status",
+      "type": "string"
+    },
+    "dataset_sha256": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Dataset Sha256",
+      "type": "object"
+    },
+    "evaluation_sample_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evaluation Sample Ids",
+      "type": "array"
+    },
+    "dev_sample_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Dev Sample Ids",
+      "type": "array"
+    },
+    "provider": {
+      "enum": [
+        "fake",
+        "gemini"
+      ],
+      "title": "Provider",
+      "type": "string"
+    },
+    "model_requested": {
+      "title": "Model Requested",
+      "type": "string"
+    },
+    "generation_config": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "title": "Generation Config",
+      "type": "object"
+    },
+    "min_request_interval_seconds": {
+      "minimum": 0,
+      "title": "Min Request Interval Seconds",
+      "default": 0,
+      "type": "number"
+    },
+    "schema_version": {
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "schema_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Schema Sha256",
+      "type": "string"
+    },
+    "prompts": {
+      "items": {
+        "$ref": "#/$defs/PromptFingerprint"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Prompts",
+      "type": "array"
+    },
+    "python_version": {
+      "title": "Python Version",
+      "type": "string"
+    },
+    "planned_calls": {
+      "minimum": 0,
+      "title": "Planned Calls",
+      "type": "integer"
+    },
+    "is_fake": {
+      "title": "Is Fake",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "experiment_id",
+    "created_at",
+    "runner_version",
+    "dataset_id",
+    "dataset_version",
+    "dataset_status",
+    "dataset_sha256",
+    "evaluation_sample_ids",
+    "dev_sample_ids",
+    "provider",
+    "model_requested",
+    "generation_config",
+    "schema_version",
+    "schema_sha256",
+    "prompts",
+    "python_version",
+    "planned_calls",
+    "is_fake"
+  ],
+  "title": "ExperimentManifest",
+  "type": "object"
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "b12-assisted-approval-v1.0",
+  "experiment_id": "b10-pilot-b021-20261206",
+  "method_version": "b12-assisted-semantic-review-v0.1",
+  "review_set_sha256": "eeceeb84bdc50e39f2f3bd841d9907bcfde9efa326df10f2b9a46bdde4fa0979",
+  "approval_scope": "complete_review_set_with_itemized_exceptions",
+  "status": "pending_human_approval",
+  "decision": "pending",
+  "approval_source": null,
+  "approved_by_ref": null,
+  "approved_on": null,
+  "exceptions": []
+}

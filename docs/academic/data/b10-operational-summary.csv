@@ -1,0 +1,4 @@
+scope,attempts,completed,failed,completion_rate,failure_rate,latency_mean_ms,latency_median_ms,latency_min_ms,latency_max_ms,known_input_tokens,known_output_tokens,known_total_tokens,attempts_with_unknown_total_tokens,bdd_valid_criteria,bdd_total_criteria
+ZERO_SHOT,6,5,1,0.8333333333333334,0.16666666666666666,9665.833333333334,4992.0,3403,35010,5047,7564,12611,1,11,11
+FEW_SHOT,6,6,0,1.0,0.0,4383.833333333333,4319.5,3756,5229,20313,9166,29479,0,13,13
+OVERALL,12,11,1,0.9166666666666666,0.08333333333333333,7024.833333333333,4662.0,3403,35010,25360,16730,42090,1,24,24

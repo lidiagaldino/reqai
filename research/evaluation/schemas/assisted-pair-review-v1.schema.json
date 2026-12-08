@@ -1,0 +1,321 @@
+{
+  "$defs": {
+    "PairDimensionReviews": {
+      "additionalProperties": false,
+      "properties": {
+        "issue_equivalence": {
+          "$ref": "#/$defs/ReviewItem_bool_"
+        },
+        "criterion_equivalence": {
+          "$ref": "#/$defs/ReviewItem_bool_"
+        },
+        "question_equivalence": {
+          "$ref": "#/$defs/ReviewItem_bool_"
+        },
+        "risk_equivalence": {
+          "$ref": "#/$defs/ReviewItem_bool_"
+        },
+        "overall_semantic_equivalence": {
+          "$ref": "#/$defs/ReviewItem_bool_"
+        },
+        "observed_differences": {
+          "$ref": "#/$defs/ReviewItem_list_str__"
+        }
+      },
+      "required": [
+        "issue_equivalence",
+        "criterion_equivalence",
+        "question_equivalence",
+        "risk_equivalence",
+        "overall_semantic_equivalence",
+        "observed_differences"
+      ],
+      "title": "PairDimensionReviews",
+      "type": "object"
+    },
+    "PairProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "comparison_id": {
+          "pattern": "^B10-P\\d{3}$",
+          "title": "Comparison Id",
+          "type": "string"
+        },
+        "criterion_equivalence": {
+          "title": "Criterion Equivalence",
+          "type": "boolean"
+        },
+        "issue_equivalence": {
+          "title": "Issue Equivalence",
+          "type": "boolean"
+        },
+        "left_response_id": {
+          "pattern": "^B10-R\\d{3}$",
+          "title": "Left Response Id",
+          "type": "string"
+        },
+        "observed_differences": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Observed Differences",
+          "type": "array"
+        },
+        "overall_semantic_equivalence": {
+          "title": "Overall Semantic Equivalence",
+          "type": "boolean"
+        },
+        "question_equivalence": {
+          "title": "Question Equivalence",
+          "type": "boolean"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "review_status": {
+          "const": "pending",
+          "title": "Review Status",
+          "type": "string"
+        },
+        "reviewer_ref": {
+          "title": "Reviewer Ref",
+          "type": "null"
+        },
+        "right_response_id": {
+          "pattern": "^B10-R\\d{3}$",
+          "title": "Right Response Id",
+          "type": "string"
+        },
+        "risk_equivalence": {
+          "title": "Risk Equivalence",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "comparison_id",
+        "criterion_equivalence",
+        "issue_equivalence",
+        "left_response_id",
+        "observed_differences",
+        "overall_semantic_equivalence",
+        "question_equivalence",
+        "rationale",
+        "review_status",
+        "reviewer_ref",
+        "right_response_id",
+        "risk_equivalence"
+      ],
+      "title": "PairProposal",
+      "type": "object"
+    },
+    "PairReviewState": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "pending_human_validation",
+            "single_human_ai_assisted_approved"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reviewer_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewer Ref"
+        },
+        "reviewed_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewed On"
+        },
+        "method_approval": {
+          "const": "approved",
+          "title": "Method Approval",
+          "type": "string"
+        },
+        "pair_decision": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "approved_as_proposed",
+            "approved_with_exceptions"
+          ],
+          "title": "Pair Decision",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "method_approval"
+      ],
+      "title": "PairReviewState",
+      "type": "object"
+    },
+    "ReviewItem_bool_": {
+      "additionalProperties": false,
+      "properties": {
+        "proposed_value": {
+          "title": "Proposed Value",
+          "type": "boolean"
+        },
+        "decision": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "accept",
+            "revise",
+            "reject"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "human_value": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Human Value"
+        },
+        "rationale": {
+          "default": "",
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposed_value"
+      ],
+      "title": "ReviewItem[bool]",
+      "type": "object"
+    },
+    "ReviewItem_list_str__": {
+      "additionalProperties": false,
+      "properties": {
+        "proposed_value": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Proposed Value",
+          "type": "array"
+        },
+        "decision": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "accept",
+            "revise",
+            "reject"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "human_value": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Human Value"
+        },
+        "rationale": {
+          "default": "",
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposed_value"
+      ],
+      "title": "ReviewItem[list[str]]",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "form_version": {
+      "const": "b12-assisted-pair-review-proposal-v0.1",
+      "title": "Form Version",
+      "type": "string"
+    },
+    "comparison_id": {
+      "pattern": "^B10-P\\d{3}$",
+      "title": "Comparison Id",
+      "type": "string"
+    },
+    "blind_response_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Blind Response Ids",
+      "type": "array"
+    },
+    "provenance": {
+      "const": "ai_assisted_proposal",
+      "title": "Provenance",
+      "type": "string"
+    },
+    "review_mode": {
+      "const": "single_human_ai_assisted_post_collection",
+      "title": "Review Mode",
+      "type": "string"
+    },
+    "method_approval_record": {
+      "const": "method-approval-record.json",
+      "title": "Method Approval Record",
+      "type": "string"
+    },
+    "human_review": {
+      "$ref": "#/$defs/PairReviewState"
+    },
+    "proposal": {
+      "$ref": "#/$defs/PairProposal"
+    },
+    "dimension_reviews": {
+      "$ref": "#/$defs/PairDimensionReviews"
+    }
+  },
+  "required": [
+    "form_version",
+    "comparison_id",
+    "blind_response_ids",
+    "provenance",
+    "review_mode",
+    "method_approval_record",
+    "human_review",
+    "proposal",
+    "dimension_reviews"
+  ],
+  "title": "AssistedPairForm",
+  "type": "object"
+}

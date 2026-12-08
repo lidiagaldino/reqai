@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqai.local/research/b02/story.schema.json",
+  "title": "StorySample",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "split",
+    "category",
+    "domain",
+    "title",
+    "story",
+    "context",
+    "confirmed_rules",
+    "confirmed_answers",
+    "locale",
+    "schema_version"
+  ],
+  "properties": {
+    "id": {"type": "string", "pattern": "^B02-(DEV|EVAL)-\\d{3}$"},
+    "split": {"type": "string", "enum": ["dev", "evaluation"]},
+    "category": {
+      "type": "string",
+      "enum": ["development_example", "simple", "complex", "problematic"]
+    },
+    "domain": {"type": "string", "minLength": 3, "maxLength": 80},
+    "title": {"type": "string", "minLength": 1, "maxLength": 150},
+    "story": {"type": "string", "minLength": 1, "maxLength": 10000},
+    "context": {"type": "string", "maxLength": 20000},
+    "confirmed_rules": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/ConfirmedRule"}
+    },
+    "confirmed_answers": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/ConfirmedAnswer"}
+    },
+    "locale": {"type": "string", "const": "pt-BR"},
+    "schema_version": {"type": "string", "const": "1.0"}
+  },
+  "$defs": {
+    "ConfirmedRule": {
+      "title": "ConfirmedRule",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^B02-(DEV|EVAL)-\\d{3}-(R|I|C|K|Q)\\d{2}$"},
+        "text": {"type": "string", "minLength": 1, "maxLength": 2000}
+      }
+    },
+    "ConfirmedAnswer": {
+      "title": "ConfirmedAnswer",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "question_id", "text"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^B02-(DEV|EVAL)-\\d{3}-(R|I|C|K|Q)\\d{2}$"},
+        "question_id": {"type": "string", "pattern": "^B02-(DEV|EVAL)-\\d{3}-(R|I|C|K|Q)\\d{2}$"},
+        "text": {"type": "string", "minLength": 1, "maxLength": 2000}
+      }
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "experiment_id": "b10-pilot-b021-20261206",
+  "audit_type": "offline_structural_audit_only",
+  "provenance": "ai_assisted_proposal",
+  "official_semantic_results": false,
+  "internal_blind_map_read": false,
+  "archive_sha256": "586ae29660dcc6bf17d42332c5e65a6fd95a0b4def2853b8dff8d66b0edfffe4",
+  "counts": {
+    "blind_responses": 11,
+    "response_proposals": 11,
+    "justifications": 11,
+    "blind_pairs": 5,
+    "pair_proposals": 5,
+    "complete_pair_responses": 10,
+    "unpaired_blind_responses": [
+      "B10-R007"
+    ],
+    "factual_claims_proposed": 93,
+    "unsupported_factual_claims_proposed": 9,
+    "nested_decision_objects_validated_against_existing_models": 112
+  },
+  "source_checks": {
+    "sample_and_context_alignment": "pass",
+    "reference_alignment_after_nullable_default_normalization": "pass",
+    "criterion_evidence_quotes": {
+      "literal_quotes": 32,
+      "total_quotes": 32
+    },
+    "original_output_only_log_alignment": {
+      "B10-R001": 1,
+      "B10-R002": 1,
+      "B10-R003": 1,
+      "B10-R004": 1,
+      "B10-R005": 1,
+      "B10-R006": 1,
+      "B10-R007": 1,
+      "B10-R008": 1,
+      "B10-R009": 1,
+      "B10-R010": 1,
+      "B10-R011": 1
+    },
+    "output_records_are_one_to_one": true
+  },
+  "schema_checks": {
+    "nested_current_model_objects": "pass",
+    "nested_object_count": 112,
+    "complete_final_annotation_schema": "not_applicable_to_blind_proposal_records",
+    "pair_schema": "not_defined_in_repository"
+  },
+  "recalculated_proposal_counts": {
+    "all_valid": {
+      "tp": 9,
+      "fp": 2,
+      "fn": 20,
+      "criteria_match": 17,
+      "criteria_expected": 60,
+      "rules_covered": 20,
+      "rules_expected": 60,
+      "supported": 16,
+      "criteria_generated": 24,
+      "facts": 93,
+      "unsupported": 9
+    },
+    "complete_pairs": {
+      "tp": 9,
+      "fp": 1,
+      "fn": 17,
+      "criteria_match": 16,
+      "criteria_expected": 52,
+      "rules_covered": 18,
+      "rules_expected": 54,
+      "supported": 15,
+      "criteria_generated": 22,
+      "facts": 82,
+      "unsupported": 8
+    }
+  },
+  "warnings": [
+    "Pareamentos, sustentação, cobertura, equivalência dos pares e suporte factual continuam sendo propostas assistidas por IA; checagens mecânicas não provam sua correção semântica.",
+    "O schema EvaluationAnnotation vigente não representa o pacote como anotação final: experiment_id, attempt_id e strategy estão ausentes por desenho; blind_response_id/reviewer_ref são campos extras; o enum review_status não prevê revisão humana individual assistida por IA.",
+    "O repositório não possui schema para o formulário proposto de comparação de pares.",
+    "A proveniência aparece nas justificativas por resposta e nas métricas preliminares; os registros de decisão de resposta e par não têm campo próprio. Os formulários derivados acrescentam provenance: ai_assisted_proposal e mantêm status humano pendente.",
+    "O protocolo manda contar afirmações factuais, mas não define a unidade. O pacote lista 93 afirmações (9 propostas como sem suporte), sem caminhos JSON ou spans de origem que demonstrem segmentação exaustiva e reproduzível.",
+    "As dimensões dos pares e a equivalência geral são campos propostos; o protocolo atual não define schema de revisão humana nem regra de agregação para equivalência geral.",
+    "A comparação das referências normaliza defaults nulos de serialização; alguns objetos de evidência no packet cego contêm source_id: null que não aparece no registro congelado original."
+  ],
+  "human_review_focus": [
+    {
+      "provenance": "ai_assisted_proposal",
+      "status": "needs_human_confirmation",
+      "blind_response_id": "B10-R001",
+      "generated_id": "C2",
+      "observation": "O critério afirma rejeição pelo sistema após 30 dias; o contexto diz que a solicitação pode ser enviada até 30 dias. Confirmar se a consequência de rejeitar está implicada ou é uma decisão de comportamento adicional."
+    },
+    {
+      "provenance": "ai_assisted_proposal",
+      "status": "needs_human_confirmation",
+      "blind_response_id": "B10-R009",
+      "generated_id": "C3",
+      "observation": "O critério afirma rejeição/bloqueio do sistema após 30 dias com base na mesma formulação de prazo máximo. Confirmar a consequência, separadamente do prazo em si."
+    },
+    {
+      "provenance": "ai_assisted_proposal",
+      "status": "needs_human_confirmation",
+      "blind_response_id": "B10-R003",
+      "generated_id": "C1",
+      "observation": "A proposta pareia o critério com B02-EVAL-002-C02 (crédito exato), mas o mesmo critério também exibe a taxa após o pagamento; a proposta marca a sustentação como falsa. Validar se o núcleo ainda satisfaz o match sem apagar o detalhe não sustentado."
+    },
+    {
+      "provenance": "ai_assisted_proposal",
+      "status": "needs_human_confirmation",
+      "blind_response_id": "B10-R007",
+      "generated_id": "C2",
+      "observation": "O critério insere automaticamente a pessoa na lista; o texto congelado diz que ela pode entrar, sem fixar o gatilho automático. A proposta marca o critério como não sustentado."
+    },
+    {
+      "provenance": "ai_assisted_proposal",
+      "status": "needs_human_confirmation",
+      "blind_response_id": "B10-R008",
+      "generated_id": "C1",
+      "observation": "O critério ativa automaticamente a unidade ao processar status de instalação; a regra congelada só condiciona a ativação à instalação concluída. A proposta marca o critério como não sustentado."
+    },
+    {
+      "provenance": "ai_assisted_proposal",
+      "status": "needs_human_confirmation",
+      "blind_response_id": "B10-R011",
+      "generated_id": "C1/C3",
+      "observation": "C1 adiciona indisponibilidade global após empréstimo e C3 especifica mensagem de indisponibilidade; o contexto só exige revalidar a disponibilidade. A proposta marca ambos como não sustentados."
+    }
+  ],
+  "errors": [],
+  "status": "mechanically_consistent_proposals"
+}

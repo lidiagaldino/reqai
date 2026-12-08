@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="582" viewBox="0 0 960 582">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32" y="42" font-family="sans-serif" font-size="24" font-weight="700">Métricas semânticas por estratégia</text>
+<text x="270" y="66" font-family="sans-serif" font-size="12" fill="#555">Cada dimensão usa escala própria; os valores absolutos aparecem junto às barras.</text>
+<text x="24" y="106" font-family="sans-serif" font-size="14">Precision</text>
+<rect x="270" y="82" width="450.00" height="16" rx="3" fill="#2563eb"/>
+<text x="728.00" y="95" font-family="sans-serif" font-size="11" fill="#333">ZERO_SHOT 0.833</text>
+<rect x="270" y="104" width="432.00" height="16" rx="3" fill="#e11d48"/>
+<text x="710.00" y="117" font-family="sans-serif" font-size="11" fill="#333">FEW_SHOT 0.800</text>
+<text x="24" y="164" font-family="sans-serif" font-size="14">Recall</text>
+<rect x="270" y="140" width="207.69" height="16" rx="3" fill="#2563eb"/>
+<text x="485.69" y="153" font-family="sans-serif" font-size="11" fill="#333">ZERO_SHOT 0.385</text>
+<rect x="270" y="162" width="135.00" height="16" rx="3" fill="#e11d48"/>
+<text x="413.00" y="175" font-family="sans-serif" font-size="11" fill="#333">FEW_SHOT 0.250</text>
+<text x="24" y="222" font-family="sans-serif" font-size="14">F1</text>
+<rect x="270" y="198" width="284.21" height="16" rx="3" fill="#2563eb"/>
+<text x="562.21" y="211" font-family="sans-serif" font-size="11" fill="#333">ZERO_SHOT 0.526</text>
+<rect x="270" y="220" width="205.71" height="16" rx="3" fill="#e11d48"/>
+<text x="483.71" y="233" font-family="sans-serif" font-size="11" fill="#333">FEW_SHOT 0.381</text>
+<text x="24" y="280" font-family="sans-serif" font-size="14">Cobertura de critérios</text>
+<rect x="270" y="256" width="145.38" height="16" rx="3" fill="#2563eb"/>
+<text x="423.38" y="269" font-family="sans-serif" font-size="11" fill="#333">ZERO_SHOT 0.269</text>
+<rect x="270" y="278" width="174.71" height="16" rx="3" fill="#e11d48"/>
+<text x="452.71" y="291" font-family="sans-serif" font-size="11" fill="#333">FEW_SHOT 0.324</text>
+<text x="24" y="338" font-family="sans-serif" font-size="14">Cobertura de regras</text>
+<rect x="270" y="314" width="260.00" height="16" rx="3" fill="#2563eb"/>
+<text x="538.00" y="327" font-family="sans-serif" font-size="11" fill="#333">ZERO_SHOT 0.481</text>
+<rect x="270" y="336" width="310.91" height="16" rx="3" fill="#e11d48"/>
+<text x="588.91" y="349" font-family="sans-serif" font-size="11" fill="#333">FEW_SHOT 0.576</text>
+<text x="24" y="396" font-family="sans-serif" font-size="14">Sustentação</text>
+<rect x="270" y="372" width="245.45" height="16" rx="3" fill="#2563eb"/>
+<text x="523.45" y="385" font-family="sans-serif" font-size="11" fill="#333">ZERO_SHOT 0.455</text>
+<rect x="270" y="394" width="456.92" height="16" rx="3" fill="#e11d48"/>
+<text x="734.92" y="407" font-family="sans-serif" font-size="11" fill="#333">FEW_SHOT 0.846</text>
+<text x="24" y="454" font-family="sans-serif" font-size="14">Validade BDD</text>
+<rect x="270" y="430" width="540.00" height="16" rx="3" fill="#2563eb"/>
+<text x="818.00" y="443" font-family="sans-serif" font-size="11" fill="#333">ZERO_SHOT 1.000</text>
+<rect x="270" y="452" width="540.00" height="16" rx="3" fill="#e11d48"/>
+<text x="818.00" y="465" font-family="sans-serif" font-size="11" fill="#333">FEW_SHOT 1.000</text>
+<text x="24" y="512" font-family="sans-serif" font-size="14">Taxa de alucinação</text>
+<rect x="270" y="488" width="79.02" height="16" rx="3" fill="#2563eb"/>
+<text x="357.02" y="501" font-family="sans-serif" font-size="11" fill="#333">ZERO_SHOT 0.146</text>
+<rect x="270" y="510" width="31.15" height="16" rx="3" fill="#e11d48"/>
+<text x="309.15" y="523" font-family="sans-serif" font-size="11" fill="#333">FEW_SHOT 0.058</text>
+</svg>

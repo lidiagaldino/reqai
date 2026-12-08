@@ -1,0 +1,266 @@
+{
+  "$defs": {
+    "AdditionalFindingReview": {
+      "additionalProperties": false,
+      "properties": {
+        "generated_id": {
+          "minLength": 1,
+          "title": "Generated Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "semantically_valid_additional",
+            "unsupported_or_invalid",
+            "duplicate"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Quotes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "generated_id",
+        "status",
+        "rationale",
+        "evidence_quotes"
+      ],
+      "title": "AdditionalFindingReview",
+      "type": "object"
+    },
+    "CriterionSupportDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "generated_id": {
+          "minLength": 1,
+          "title": "Generated Id",
+          "type": "string"
+        },
+        "supported_or_labeled_as_hypothesis": {
+          "title": "Supported Or Labeled As Hypothesis",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "generated_id",
+        "supported_or_labeled_as_hypothesis"
+      ],
+      "title": "CriterionSupportDecision",
+      "type": "object"
+    },
+    "RuleCoverageDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_rule_id": {
+          "minLength": 1,
+          "title": "Expected Rule Id",
+          "type": "string"
+        },
+        "covered_by_generated_criteria": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Covered By Generated Criteria",
+          "type": "array"
+        }
+      },
+      "required": [
+        "expected_rule_id",
+        "covered_by_generated_criteria"
+      ],
+      "title": "RuleCoverageDecision",
+      "type": "object"
+    },
+    "SemanticMatch": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_id": {
+          "minLength": 1,
+          "title": "Expected Id",
+          "type": "string"
+        },
+        "generated_id": {
+          "minLength": 1,
+          "title": "Generated Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expected_id",
+        "generated_id"
+      ],
+      "title": "SemanticMatch",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "experiment_id": {
+      "title": "Experiment Id",
+      "type": "string"
+    },
+    "attempt_id": {
+      "title": "Attempt Id",
+      "type": "string"
+    },
+    "sample_id": {
+      "title": "Sample Id",
+      "type": "string"
+    },
+    "strategy": {
+      "enum": [
+        "ZERO_SHOT",
+        "FEW_SHOT"
+      ],
+      "title": "Strategy",
+      "type": "string"
+    },
+    "review_status": {
+      "default": "pending",
+      "enum": [
+        "pending",
+        "independently_reviewed",
+        "adjudicated"
+      ],
+      "title": "Review Status",
+      "type": "string"
+    },
+    "reviewer_refs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Reviewer Refs",
+      "type": "array"
+    },
+    "adjudicator_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Adjudicator Ref"
+    },
+    "issue_matches": {
+      "items": {
+        "$ref": "#/$defs/SemanticMatch"
+      },
+      "title": "Issue Matches",
+      "type": "array"
+    },
+    "unmatched_generated_issue_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unmatched Generated Issue Ids",
+      "type": "array"
+    },
+    "unmatched_expected_issue_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unmatched Expected Issue Ids",
+      "type": "array"
+    },
+    "supplementary_review_status": {
+      "default": "pending",
+      "enum": [
+        "pending",
+        "adjudicated"
+      ],
+      "title": "Supplementary Review Status",
+      "type": "string"
+    },
+    "additional_finding_reviews": {
+      "items": {
+        "$ref": "#/$defs/AdditionalFindingReview"
+      },
+      "title": "Additional Finding Reviews",
+      "type": "array"
+    },
+    "criterion_matches": {
+      "items": {
+        "$ref": "#/$defs/SemanticMatch"
+      },
+      "title": "Criterion Matches",
+      "type": "array"
+    },
+    "unmatched_generated_criterion_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unmatched Generated Criterion Ids",
+      "type": "array"
+    },
+    "unmatched_expected_criterion_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unmatched Expected Criterion Ids",
+      "type": "array"
+    },
+    "rule_coverage": {
+      "items": {
+        "$ref": "#/$defs/RuleCoverageDecision"
+      },
+      "title": "Rule Coverage",
+      "type": "array"
+    },
+    "criterion_support": {
+      "items": {
+        "$ref": "#/$defs/CriterionSupportDecision"
+      },
+      "title": "Criterion Support",
+      "type": "array"
+    },
+    "factual_claims_reviewed": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Factual Claims Reviewed"
+    },
+    "unsupported_factual_claims": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Unsupported Factual Claims"
+    }
+  },
+  "required": [
+    "experiment_id",
+    "attempt_id",
+    "sample_id",
+    "strategy"
+  ],
+  "title": "EvaluationAnnotation",
+  "type": "object"
+}

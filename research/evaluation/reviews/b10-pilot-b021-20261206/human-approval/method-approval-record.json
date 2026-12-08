@@ -1,0 +1,15 @@
+{
+  "method_version": "b12-assisted-semantic-review-v0.1",
+  "experiment_id": "b10-pilot-b021-20261206",
+  "status": "approved",
+  "approved_on": "2026-12-07",
+  "approver_ref": "reviewer-01",
+  "approval_source": "explicit_user_message_after_data_collection",
+  "approval_scope": [
+    "single_human_ai_assisted_post_collection",
+    "factual_claim_counting_convention_v0.1",
+    "pair_comparison_dimensions_v0.1"
+  ],
+  "classification_approval": "pending_human_validation",
+  "provenance_of_ai_proposals": "ai_assisted_proposal"
+}

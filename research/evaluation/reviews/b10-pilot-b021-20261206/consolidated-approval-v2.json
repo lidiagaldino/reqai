@@ -1,0 +1,13 @@
+{
+  "schema_version": "b12-assisted-approval-v2.0",
+  "experiment_id": "b10-pilot-b021-20261206",
+  "method_version": "b12-assisted-semantic-review-v0.1",
+  "review_set_sha256": "2dc50b94f66ed1be0ea14b3e2719f1f1d66b0fdbb1a5f46b2177806a282c35a8",
+  "approval_scope": "complete_review_set_with_itemized_exceptions",
+  "status": "approved",
+  "decision": "approve_all",
+  "approval_source": "explicit_user_confirmation",
+  "approved_by_ref": "Lidia Galdino",
+  "approved_on": "2026-12-07",
+  "exceptions": []
+}
